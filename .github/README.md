@@ -88,7 +88,7 @@ Same page → **Variables** (not secrets, these are not sensitive):
 | Variable | Default | What it is |
 | --- | --- | --- |
 | `MAILROOM_FROM` | *(required)* | Sender address, used by both the test send and the campaign. Must be your configured SES address or a verified sender, or the API rejects with `invalid_from_address` |
-| `MAILROOM_TEST_TO` | `aurellia@supertype.ai` | Where the `[TEST]` review copy goes. Set this to change reviewer |
+| `MAILROOM_TEST_TO` | `aurellia@supertype.ai` | Where the `[TEST]` review copy goes, comma-separated (e.g. you and Eve). Set this to change reviewers |
 | `MAILROOM_GROUP_ID` | *(unset → all contacts)* | Subscriber group to send to. **Leave unset only if you really mean every contact** |
 | `MAILROOM_REPLY_TO` | *(unset)* | Optional reply-to |
 | `MAILROOM_SCHEDULE_TIME_WIB` | `10:00` | Wall-clock time in `Asia/Jakarta` the **draft** job schedules each issue for — the next future occurrence of this time on the day it runs. This is the actual review window now (draft time to this time), not a merge click. Only affects the automated draft job — see below for the manual tool |
@@ -173,6 +173,18 @@ Settings, API keys). No Supabase connector is involved.
 the repo root is git-tracked by design (so teammates share the same server config) —
 that's exactly why this workflow generates its own config at runtime instead of using
 one, and why you should never paste a real token into a committed `.mcp.json` yourself.
+
+### Weeks next to the monthly pulse: digest-only
+
+When the weekly lands the day before, the same day or the day after the monthly market
+pulse (the 1st, in WIB), subscribers get only the monthly email. The weekly still drafts,
+and its test copy still goes to `MAILROOM_TEST_TO` with the subject
+`[TEST, digest only: review and Sync to Sectors]`. Mailroom stores it as a **digest-only**
+campaign: never emailed, shown in the series card with a "digest only" badge, editable, and
+synced to the Sectors weekly digest only when someone clicks **Sync to Sectors** on it.
+Clicking again after an edit re-syncs the same week. The `digest_only` input on a manual
+run forces it on or off (`auto` applies the rule above). This needs the Mailroom release
+with `digest_only` on `POST /v1/campaigns`.
 
 ### Dry runs
 

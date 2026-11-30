@@ -54,8 +54,13 @@ const {
   MAILROOM_REPLY_TO,
   MAILROOM_SCHEDULE_TIME_WIB,
   MAILROOM_SCHEDULE_DELAY_MINUTES = "60",
+  // "1" on a week the weekly lands next to the monthly: store the issue as a digest-only
+  // campaign (never emailed). It reaches the Sectors weekly digest only when someone
+  // clicks "Sync to Sectors" on it in the Mailroom dashboard.
+  MAILROOM_DIGEST_ONLY,
   DRY_RUN,
 } = process.env;
+const digestOnly = MAILROOM_DIGEST_ONLY === "1";
 
 /** Next future UTC instant matching "HH:MM" on a Jakarta (WIB, fixed UTC+7) wall clock. */
 function nextWIBOccurrence(hhmm) {
@@ -102,12 +107,23 @@ const payload = {
   series: issueType,
   ...(fm.preview ? { preheader: fm.preview } : {}),
   ...(MAILROOM_REPLY_TO ? { reply_to: MAILROOM_REPLY_TO } : {}),
-  // Exactly one of group_id | segment_id | audience:"all" is required by the endpoint.
-  ...(MAILROOM_GROUP_ID ? { group_id: MAILROOM_GROUP_ID } : MAILROOM_SEGMENT_ID ? { segment_id: MAILROOM_SEGMENT_ID } : { audience: "all" }),
-  ...(excludeSegmentIds.length ? { exclude_segment_ids: excludeSegmentIds } : {}),
+  // Exactly one of group_id | segment_id | audience:"all" is required by the endpoint for
+  // a send. A digest-only issue has no audience at all, which is also the safety net: a
+  // Mailroom that predates digest_only rejects it instead of sending it to the list.
+  ...(digestOnly
+    ? {}
+    : {
+        ...(MAILROOM_GROUP_ID ? { group_id: MAILROOM_GROUP_ID } : MAILROOM_SEGMENT_ID ? { segment_id: MAILROOM_SEGMENT_ID } : { audience: "all" }),
+        ...(excludeSegmentIds.length ? { exclude_segment_ids: excludeSegmentIds } : {}),
+      }),
 };
 
-if (MAILROOM_SCHEDULE_TIME_WIB) {
+if (digestOnly) {
+  // No schedule: nothing is sent. sent_at stands for the issue date at the usual 10:00 WIB
+  // send time, which is what the digest derives its reporting week from.
+  payload.digest_only = true;
+  payload.sent_at = `${issueDate}T03:00:00Z`;
+} else if (MAILROOM_SCHEDULE_TIME_WIB) {
   payload.schedule_at = nextWIBOccurrence(MAILROOM_SCHEDULE_TIME_WIB);
 } else {
   const delay = Number(MAILROOM_SCHEDULE_DELAY_MINUTES);
@@ -119,13 +135,14 @@ if (MAILROOM_SCHEDULE_TIME_WIB) {
   }
 }
 
-const idempotencyKey = `${issueType}_${issueDate}`;
+// Its own key for a digest-only issue, so it can never replay or block a real send's record.
+const idempotencyKey = `${issueType}_${issueDate}${digestOnly ? "_digest" : ""}`;
 
 console.log(`issue folder : ${folder}`);
 console.log(`subject      : ${payload.subject}`);
 console.log(`series       : ${payload.series}`);
-console.log(`audience     : ${payload.group_id ? `group ${payload.group_id}` : payload.segment_id ? `segment ${payload.segment_id}` : "all contacts"}${excludeSegmentIds.length ? `, excluding segment(s) ${excludeSegmentIds.join(", ")}` : ""}`);
-console.log(`schedule     : ${payload.schedule_at ?? "immediate"}`);
+console.log(`audience     : ${digestOnly ? "none (digest only)" : payload.group_id ? `group ${payload.group_id}` : payload.segment_id ? `segment ${payload.segment_id}` : "all contacts"}${!digestOnly && excludeSegmentIds.length ? `, excluding segment(s) ${excludeSegmentIds.join(", ")}` : ""}`);
+console.log(`schedule     : ${digestOnly ? "digest only, never emailed (sync it from the dashboard)" : (payload.schedule_at ?? "immediate")}`);
 console.log(`idempotency  : ${idempotencyKey}`);
 console.log(`html bytes   : ${html.length}`);
 

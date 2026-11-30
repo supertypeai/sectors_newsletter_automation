@@ -31,6 +31,9 @@ const {
   MAILROOM_FROM,
   MAILROOM_TEST_TO,
   MAILROOM_REPLY_TO,
+  // "1" when the issue is digest-only this week: the subject says so, so nobody waits for
+  // a subscriber send that is not coming, and remembers to review and sync it instead.
+  MAILROOM_DIGEST_ONLY,
   DRY_RUN,
 } = process.env;
 
@@ -48,7 +51,7 @@ const testTo = MAILROOM_TEST_TO.split(",").map((e) => e.trim()).filter(Boolean);
 const payload = {
   from: MAILROOM_FROM,
   to: testTo,
-  subject: `[TEST] ${fm.subject}`,
+  subject: `${MAILROOM_DIGEST_ONLY === "1" ? "[TEST, digest only: review and Sync to Sectors]" : "[TEST]"} ${fm.subject}`,
   html,
   ...(MAILROOM_REPLY_TO ? { reply_to: MAILROOM_REPLY_TO } : {}),
 };

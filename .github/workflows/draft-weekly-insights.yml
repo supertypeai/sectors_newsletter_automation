@@ -33,6 +33,12 @@ on:
         required: false
         type: boolean
         default: false
+      digest_only:
+        description: "auto = digest-only when the monthly pulse lands the day before, the same day or the day after; true/false forces it"
+        required: false
+        type: choice
+        options: ["auto", "true", "false"]
+        default: "auto"
 
 permissions:
   contents: write
@@ -91,6 +97,27 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
+
+      # Back to back with the monthly market pulse (drafted for WIB day 1, see
+      # draft-monthly-market-pulse.yml), subscribers get only the monthly email. The weekly
+      # is still drafted and its [TEST] copy still goes to the reviewers, but Mailroom
+      # stores it as a digest-only campaign: never emailed, synced to the Sectors weekly
+      # digest only when someone clicks "Sync to Sectors" on it in the dashboard.
+      # "Back to back" = the 1st is today, was yesterday or is tomorrow, in WIB.
+      - name: Decide whether this issue is digest-only
+        run: |
+          case "${{ github.event.inputs.digest_only || 'auto' }}" in
+            true) mode=true ;;
+            false) mode=false ;;
+            *)
+              today=$(TZ=Asia/Jakarta date +%-d)
+              tomorrow=$(TZ=Asia/Jakarta date -d tomorrow +%-d)
+              if [ "$today" -le 2 ] || [ "$tomorrow" = 1 ]; then mode=true; else mode=false; fi
+              ;;
+          esac
+          echo "digest-only this run: $mode" >&2
+          # Read by the test-email and push steps (send-test.mjs, push-to-mailroom.mjs).
+          if [ "$mode" = true ]; then echo "MAILROOM_DIGEST_ONLY=1" >> "$GITHUB_ENV"; fi
 
       # Fail here with a readable message rather than deep inside the drafting step.
       - name: Check Claude credentials are present
@@ -290,8 +317,9 @@ jobs:
       # email, then do nothing" the default outcome. Guarded by skip_draft the same
       # way the drafting/Claude steps above are — a skip_draft plumbing-test run must
       # never create a real campaign; push-to-mailroom.mjs's own [FIXTURE]-subject
-      # guard is a backstop for that, not the primary defense.
-      - name: Push to mailroom, scheduled for 10am WIB
+      # guard is a backstop for that, not the primary defense. On a digest-only week it
+      # creates a digest-only campaign instead: no schedule, no send.
+      - name: Push to mailroom, scheduled for 10am WIB (or digest-only)
         if: ${{ github.event.inputs.skip_draft != 'true' && inputs.dry_run != true }}
         env:
           MAILROOM_API_KEY: ${{ secrets.MAILROOM_API_KEY }}
