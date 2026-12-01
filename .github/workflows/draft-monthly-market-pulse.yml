@@ -58,6 +58,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       run: ${{ steps.check.outputs.run }}
+      delivered: ${{ steps.delivered.outputs.delivered }}
     steps:
       # Pure local date arithmetic, no checkout, no API call — of the (up to)
       # four cron entries that can fire around any given month-end, only the
@@ -75,9 +76,31 @@ jobs:
             echo "run=false" >> "$GITHUB_OUTPUT"
           fi
 
+      # GitHub can hold a scheduled run for hours (2026-12-01: pending until ~15:00
+      # WIB, long after a manual run had shipped the issue). A run that finds today's
+      # issue already on main does nothing: no draft, no test email, no second
+      # campaign. Mailroom's 24h idempotency key only covered that by luck of timing.
+      # Any error other than a 404 is not proof of absence, so it fails the job.
+      - name: Check whether today's issue is already on main
+        id: delivered
+        if: steps.check.outputs.run == 'true' || github.event.inputs.force_run == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          path="newsletter/newsletter_$(TZ=Asia/Jakarta date +%F)_monthly-market-pulse/newsletter.md"
+          if out=$(gh api "repos/$GITHUB_REPOSITORY/contents/$path?ref=main" --silent 2>&1); then
+            echo "$path is already on main: nothing to do" >&2
+            echo "delivered=true" >> "$GITHUB_OUTPUT"
+          elif echo "$out" | grep -q "HTTP 404"; then
+            echo "delivered=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "Could not check for $path: $out" >&2
+            exit 1
+          fi
+
   draft:
     needs: gate
-    if: needs.gate.outputs.run == 'true' || github.event.inputs.force_run == 'true'
+    if: (needs.gate.outputs.run == 'true' || github.event.inputs.force_run == 'true') && needs.gate.outputs.delivered != 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 45
 

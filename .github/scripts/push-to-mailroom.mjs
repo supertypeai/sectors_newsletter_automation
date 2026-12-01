@@ -56,7 +56,7 @@ const {
   MAILROOM_SCHEDULE_DELAY_MINUTES = "60",
   // "1" on a week the weekly lands next to the monthly: store the issue as a digest-only
   // campaign (never emailed). It reaches the Sectors weekly digest only when someone
-  // clicks "Sync to Sectors" on it in the Mailroom dashboard.
+  // clicks "Sync to GitHub" on it in the Mailroom dashboard.
   MAILROOM_DIGEST_ONLY,
   DRY_RUN,
 } = process.env;

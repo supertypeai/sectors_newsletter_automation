@@ -179,9 +179,9 @@ one, and why you should never paste a real token into a committed `.mcp.json` yo
 When the weekly lands the day before, the same day or the day after the monthly market
 pulse (the 1st, in WIB), subscribers get only the monthly email. The weekly still drafts,
 and its test copy still goes to `MAILROOM_TEST_TO` with the subject
-`[TEST, digest only: review and Sync to Sectors]`. Mailroom stores it as a **digest-only**
+`[TEST, digest only: review and Sync to GitHub]`. Mailroom stores it as a **digest-only**
 campaign: never emailed, shown in the series card with a "digest only" badge, editable, and
-synced to the Sectors weekly digest only when someone clicks **Sync to Sectors** on it.
+synced to the Sectors weekly digest only when someone clicks **Sync to GitHub** on it.
 Clicking again after an edit re-syncs the same week. The `digest_only` input on a manual
 run forces it on or off (`auto` applies the rule above). This needs the Mailroom release
 with `digest_only` on `POST /v1/campaigns`.

@@ -102,7 +102,7 @@ jobs:
       # draft-monthly-market-pulse.yml), subscribers get only the monthly email. The weekly
       # is still drafted and its [TEST] copy still goes to the reviewers, but Mailroom
       # stores it as a digest-only campaign: never emailed, synced to the Sectors weekly
-      # digest only when someone clicks "Sync to Sectors" on it in the dashboard.
+      # digest only when someone clicks "Sync to GitHub" on it in the dashboard.
       # "Back to back" = the 1st is today, was yesterday or is tomorrow, in WIB.
       - name: Decide whether this issue is digest-only
         run: |

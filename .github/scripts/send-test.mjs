@@ -51,7 +51,7 @@ const testTo = MAILROOM_TEST_TO.split(",").map((e) => e.trim()).filter(Boolean);
 const payload = {
   from: MAILROOM_FROM,
   to: testTo,
-  subject: `${MAILROOM_DIGEST_ONLY === "1" ? "[TEST, digest only: review and Sync to Sectors]" : "[TEST]"} ${fm.subject}`,
+  subject: `${MAILROOM_DIGEST_ONLY === "1" ? "[TEST, digest only: review and Sync to GitHub]" : "[TEST]"} ${fm.subject}`,
   html,
   ...(MAILROOM_REPLY_TO ? { reply_to: MAILROOM_REPLY_TO } : {}),
 };
