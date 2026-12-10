@@ -11,7 +11,7 @@ Three companies that share one reason to be read together this week. The reason 
 **Order of blocks, top to bottom:**
 
 1. **Header and headline.** Title row, date line, headline at 21px. No standfirst paragraph, the next block does that job.
-2. **The Three (at a glance box).** Shaded `#fbe9d8` box titled for the pattern (`The Three Filings`), one inner card per pick: linked ticker, company name in grey, then two sentences stating the event with its date, size and price. This replaces the old two-paragraph framing.
+2. **The Three (at a glance box).** Carries `data-keep="1"` on the shaded box, and every per-pick company card carries it too. Shaded `#fbe9d8` box titled for the pattern (`The Three Filings`), one inner card per pick: linked ticker, company name in grey, then two sentences stating the event with its date, size and price. This replaces the old two-paragraph framing.
 3. **Why This Pattern Matters.** One H2 stating the general lesson (`Why a Controlling Holder's Buying Matters`), two labelled paragraphs (`What it can signal`, `What it can change`), then a pull quote stating the limit of the signal. Generic to the pattern, no per-stock detail, no advice. Link tickers only where an example is named.
 4. **Three per-stock blocks**, each separated by the divider. Fixed shape:
    - H2 `TICKER: Narrative Label` (`BYAN: Founder Sells 30%, Then Buys Again`). Ticker link first, then a colon, then the label stating that stock's finding.
