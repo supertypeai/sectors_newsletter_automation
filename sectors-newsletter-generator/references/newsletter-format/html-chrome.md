@@ -63,6 +63,30 @@ After the CTA, before Sources. One card per still-upcoming row under one shared 
   </td></tr>
 ```
 
+## Marking designed blocks for the story page (`data-keep`)
+
+Every issue is also pushed to sectors.app as a story page, converted from this HTML to markdown by
+mailroom's GitHub sync. Markdown cannot say "three stat tiles in a row", so a designed block left
+unmarked is flattened: tile values and card titles become headings (and table-of-contents entries),
+header-less tables break and label/value pairs run together. Put `data-keep="1"` on the outermost
+element of any block that is layout rather than prose and the page shows it as the email draws it.
+
+Mark: the shaded At a Glance box that holds cards (three-stock-story), every company card with stat
+tiles, the How to Read box, stat-tile cards and tile rows, side-by-side cards and two-column panels,
+bar rows, flow strips, and any table whose first row is not a header or whose cells hold nested blocks.
+
+Do not mark: prose, headings, lists (including the deep dive's bullet At a Glance), ordinary
+header-row data tables, chart images, the CTA card, Sources, Appendix or the footer. Mark the
+outermost block only; a `data-keep` inside another is ignored. The attribute is invisible in email
+clients and is stripped before the block reaches the page.
+
+```html
+<div data-keep="1" style="background:#f2ede4;border-radius:12px;padding:16px 20px 12px 20px;">...</div>
+```
+
+**Do not drop this when syncing the skill from `st-sectors-newsletter`:** the 24 Nov sync removed it and
+every story after that came out flattened, so the same text has to live in that source too.
+
 ## Sources
 
 ```html

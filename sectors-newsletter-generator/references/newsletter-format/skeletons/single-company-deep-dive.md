@@ -58,7 +58,7 @@ data dump.
    metric that moved (with the year-earlier figure), the price movement, the profitability or
    growth reading, the core business in one line, and an `Open Question` bullet putting the
    unresolved question to the reader without answering it. Green and red on every signed figure.
-2b. **Company card** — shaded `#f2ede4` card: full legal name with linked ticker, three stat
+2b. **Company card** (`data-keep="1"`) — shaded `#f2ede4` card: full legal name with linked ticker, three stat
    tiles (`Last close`, `Market cap`, `Market cap rank`), then the 90 day price chart (PNG, non
    zero y-axis) with a caption stating start, end and where the move happened.
 3. **Why This Company, Now** — H2 naming the reason to publish, one or two short
