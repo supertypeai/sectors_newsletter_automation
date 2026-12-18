@@ -1,6 +1,6 @@
 ---
 name: sectors-humanizer
-description: Rewrite a delivered newsletter's prose through Gemini without touching its markup or figures. Use after sectors-newsletter-generator has produced an issue folder.
+description: Rewrite a delivered newsletter's prose through Gemini, OpenAI, OpenRouter or Anthropic without touching its markup or figures, keeping the original as newsletter.raw.html. Use after sectors-newsletter-generator has produced an issue folder. Not for drafting, or for markup and figure changes.
 ---
 
 # Sectors humanizer

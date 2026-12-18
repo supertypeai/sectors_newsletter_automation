@@ -6,15 +6,15 @@ One issue type's section skeleton, split out of `references/newsletter-format.md
 
 Three companies that share one reason to be read together this week. The reason is the issue: a pattern a reader can grasp before knowing the tickers (three controlling holders filing purchases, three dividend cuts, three tycoon-linked names moving). A history lesson per company does not carry the type. Each pick needs a dated, checkable event that explains why it is here now, and the people behind it appear only where they explain the event.
 
-**Title.** A declarative Title Case headline naming the pattern, no tickers, no colon subtitle. `Three Controlling Holders Filed Purchases This Week`.
+**Title.** A declarative Title Case headline naming the pattern, no tickers, no colon subtitle. `Three Controlling Holders Filed Purchases This Week`. One clause, never a three-beat comma list of fragments (`Deal Signed, Profit Squeezed, Shares Up 39.5%`), which is a stock AI cadence. The same applies to every per-stock H2 label below.
 
 **Order of blocks, top to bottom:**
 
 1. **Header and headline.** Title row, date line, headline at 21px. No standfirst paragraph, the next block does that job.
 2. **The Three (at a glance box).** Carries `data-keep="1"` on the shaded box, and every per-pick company card carries it too. Shaded `#fbe9d8` box titled for the pattern (`The Three Filings`), one inner card per pick: linked ticker, company name in grey, then two sentences stating the event with its date, size and price. This replaces the old two-paragraph framing.
-3. **Why This Pattern Matters.** One H2 stating the general lesson (`Why a Controlling Holder's Buying Matters`), two labelled paragraphs (`What it can signal`, `What it can change`), then a pull quote stating the limit of the signal. Generic to the pattern, no per-stock detail, no advice. Link tickers only where an example is named.
+3. **Why This Pattern Matters.** One H2 stating the general lesson (`Why a Controlling Holder's Buying Matters`), two plain paragraphs with no label, bold lead-in or small-caps tag above either (no `What it can signal` / `What it can change`; labelling each paragraph is an AI habit, the two ideas are carried by the sentences themselves), then a pull quote stating the limit of the signal. Generic to the pattern, no per-stock detail, no advice. Link tickers only where an example is named.
 4. **Three per-stock blocks**, each separated by the divider. Fixed shape:
-   - H2 `TICKER: Narrative Label` (`BYAN: Founder Sells 30%, Then Buys Again`). Ticker link first, then a colon, then the label stating that stock's finding.
+   - H2 `TICKER: Narrative Label` (`BYAN: Founder Sells 30%, Then Buys Again`). Ticker link first, then a colon, then one clause stating that stock's finding. No comma-chained triplet of fragments.
    - Company card: `PT ... Tbk` plus linked ticker, three stat tiles (`Last close`, `Vs 52-week high` coloured red or green, `Market cap`).
    - One intro sentence or short paragraph on who the company and the key person are.
    - **Dated timeline**, five to eight rows, oldest first, ending on the data-as-of close with the move against the relevant high or low in green or red. Dates carry the story: founding or control change, the deal, the filing, the company's response, the latest close. Each row is one to three sentences. Only rows that move the story, a full executive roster is API output, not writing.

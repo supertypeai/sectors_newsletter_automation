@@ -41,11 +41,13 @@ Ticker links `#9E0142` bold, no underline. Chart `<img>` tags point at the PNG, 
 <div style="margin-top:16px;border-left:4px solid #9E0142;background:#fbe9d8;padding:14px 18px;"><div style="font-size:11px;font-weight:800;color:#9E0142;text-transform:uppercase;letter-spacing:0.06em;">Key takeaway</div><div style="font-size:14px;font-weight:700;line-height:1.5;color:#1c1c1c;padding-top:4px;">The IDR 5.60B purchase is 0.02% of the IDR 26.05T sale and changes nothing. What matters is the 32.00% the Low family still holds against Jhonlin's 30.25%, and a net margin that has halved on flat revenue.</div></div>
 ```
 
-## Labelled paragraph pair (small caps label, then body)
+## Plain paragraph pair (no labels)
+
+Two ordinary paragraphs under the H2. Do not put a small-caps label, bold lead-in or any tag above a paragraph to announce what it does.
 
 ```html
-<div style="font-size:11px;font-weight:800;color:#9E0142;text-transform:uppercase;letter-spacing:0.06em;padding-top:16px;">What it can signal</div>
-    <p style="font-size:14px;line-height:1.55;color:#333;margin:8px 0 0 0;">These holders know the contracts and the pipeline better than any analyst, so a purchase puts their own money behind a view of value. A repeated pattern says more than one trade, since a single purchase can also be about tidying a stake or defending a voting threshold.</p>
+<p style="font-size:14px;line-height:1.55;color:#333;margin:16px 0 0 0;">These holders know the contracts and the pipeline better than any analyst, so a purchase puts their own money behind a view of value. A repeated pattern says more than one trade, since a single purchase can also be about tidying a stake or defending a voting threshold.</p>
+<p style="font-size:14px;line-height:1.55;color:#333;margin:12px 0 0 0;">Every share a controlling holder buys leaves the public float, so trading can thin and the price can move on smaller orders.</p>
 ```
 
 ## Pull quote (single bold sentence, no label)
@@ -94,8 +96,12 @@ The shaded box itself is the marked block: `<div data-keep="1" style="background
 
 ## Headline with inline company logo (deep dive)
 
+The logo is the hosted `https://storage.googleapis.com/sectorsapp-sea/logo/<TICKER>.webp` (uppercase
+ticker), never a file in the issue folder: a relative `src` breaks once the email is sent. Check it first with
+`curl -sI -o /dev/null -w '%{http_code}' <url>` and leave the `<img>` out unless it returns 200.
+
 ```html
-<div style="font-size:21px;font-weight:800;color:#1c1c1c;line-height:1.3;"><img src="logo-smar.png" width="32" height="32" alt="Company logo" style="display:inline-block;vertical-align:middle;width:32px;height:32px;border-radius:6px;margin-right:10px;"><a href="https://sectors.app/idx/smar?{UTM}" style="color:#9E0142;font-weight:700;text-decoration:none;">SMAR</a> Margins Doubled, but Operating Cash Flow Turned Negative</div>
+<div style="font-size:21px;font-weight:800;color:#1c1c1c;line-height:1.3;"><img src="https://storage.googleapis.com/sectorsapp-sea/logo/SMAR.webp" width="32" height="32" alt="Company logo" style="display:inline-block;vertical-align:middle;width:32px;height:32px;border-radius:6px;margin-right:10px;"><a href="https://sectors.app/idx/smar?{UTM}" style="color:#9E0142;font-weight:700;text-decoration:none;">SMAR</a> Margins Doubled, but Operating Cash Flow Turned Negative</div>
 ```
 
 ## Company card with stat tiles and price chart (deep dive)
