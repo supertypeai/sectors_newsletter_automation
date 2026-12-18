@@ -1,0 +1,24 @@
+description: "Single company deep dive: Wed 01:00 WIB in week 2, INSIDER only"
+schedule: "CRON_TZ=Asia/Jakarta 0 1 * * 3"
+type: chain
+timeout_sec: 2700
+
+container:
+  image: sectors-newsletter-runtime:latest
+  pull_policy: never
+
+secrets:
+  - SECTORS_API_KEY
+  - CLAUDE_CODE_OAUTH_TOKEN
+  - SUPABASE_ACCESS_TOKEN
+  - MAILROOM_API_KEY
+  - MAILROOM_FROM
+  - MAILROOM_INSIDER_SEGMENT_ID
+  - GEMINI_API_KEY
+
+steps:
+  - name: checkout
+    command: runners clone
+
+  - name: run
+    command: .github/scripts/draft-issue.sh single-company-deep-dive

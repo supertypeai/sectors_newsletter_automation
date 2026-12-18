@@ -1,0 +1,19 @@
+description: "Lifecycle nudge cancel check: Wed 07:00 WIB in week 1"
+schedule: "CRON_TZ=Asia/Jakarta 0 7 * * 3"
+type: chain
+timeout_sec: 600
+
+container:
+  image: sectors-newsletter-runtime:latest
+  pull_policy: never
+
+secrets:
+  - MAILROOM_API_KEY
+  - SUPABASE_ACCESS_TOKEN
+
+steps:
+  - name: checkout
+    command: runners clone
+
+  - name: run
+    command: .github/scripts/lifecycle-nudge.sh cancel
