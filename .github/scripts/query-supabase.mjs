@@ -1,5 +1,5 @@
 // Headless equivalent of the Supabase MCP connector this repo already uses
-// interactively (see draft-weekly-insights.yml, which hands the same
+// interactively (see draft-issue.sh, which hands the same
 // mcp.supabase.com endpoint to the `claude` CLI's own MCP client). This script
 // has no interactive Claude agent in the loop, so it speaks the MCP-over-HTTP
 // JSON-RPC protocol directly with `fetch`. Protocol details below were verified

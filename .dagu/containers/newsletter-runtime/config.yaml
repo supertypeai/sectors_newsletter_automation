@@ -1,0 +1,2 @@
+image: sectors-newsletter-runtime:latest
+dockerfile: Dockerfile

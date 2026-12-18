@@ -34,6 +34,6 @@ folder as well; see their `SKILL.md` files. The two newsletter skills need only 
 
 ## Automation
 
-`sectors-newsletter-generator` runs unattended on a schedule to draft the weekly
+`sectors-newsletter-generator` runs unattended on a schedule (on runners, from `.dagu/`) to draft the weekly
 issue, open a review PR, and push to mailroom on merge. See
 [`.github/README.md`](.github/README.md).

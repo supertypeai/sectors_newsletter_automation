@@ -1,0 +1,92 @@
+name: Draft an issue (manual)
+
+# Every issue type drafts on schedule on runners (.dagu/workflows/draft-*.yaml). This is
+# the same pipeline, .github/scripts/draft-issue.sh, run by hand with the options runners
+# has no way to pass: a dry run, a fixture run, a forced date or a digest-only override.
+
+on:
+  workflow_dispatch:
+    inputs:
+      issue_type:
+        description: "Issue type"
+        type: choice
+        options:
+          - weekly-insights-v2
+          - monthly-market-pulse
+          - single-company-deep-dive
+          - three-stock-story
+          - sector-spotlight
+      dry_run:
+        description: "Real data, real Claude, real humanizing; no mailroom, no commit. The issue comes back as an artifact"
+        type: boolean
+        default: false
+      skip_draft:
+        description: "Fixture issue instead of Claude: tests charts, upload, test email and commit for free; never creates a campaign"
+        type: boolean
+        default: false
+      force_run:
+        description: "Run even if today is not this type's scheduled day"
+        type: boolean
+        default: false
+      digest_only:
+        description: "Weekly only. auto = digest-only next to the monthly pulse; true/false forces it"
+        type: choice
+        options: ["auto", "true", "false"]
+        default: "auto"
+
+permissions:
+  contents: write
+
+jobs:
+  draft:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          token: ${{ secrets.NEWSLETTER_PAT || secrets.GITHUB_TOKEN }}
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Draft
+        env:
+          # A dry run writes to the gitignored newsletter-dryrun/, never the record.
+          NEWSLETTER_HOME: ${{ inputs.dry_run && format('{0}/newsletter-dryrun', github.workspace) || '' }}
+          GIT_AUTHOR_NAME: github-actions[bot]
+          GIT_AUTHOR_EMAIL: github-actions[bot]@users.noreply.github.com
+          GIT_COMMITTER_NAME: github-actions[bot]
+          GIT_COMMITTER_EMAIL: github-actions[bot]@users.noreply.github.com
+          DRY_RUN: ${{ inputs.dry_run && '1' || '' }}
+          SKIP_DRAFT: ${{ inputs.skip_draft && '1' || '' }}
+          FORCE: ${{ inputs.force_run && '1' || '' }}
+          DIGEST_ONLY: ${{ inputs.issue_type == 'weekly-insights-v2' && inputs.digest_only || '' }}
+          SECTORS_API_KEY: ${{ secrets.SECTORS_API_KEY }}
+          CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
+          MAILROOM_API_KEY: ${{ secrets.MAILROOM_API_KEY }}
+          STORING_API_KEY: ${{ secrets.STORING_API_KEY }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          MAILROOM_FROM: ${{ vars.MAILROOM_FROM }}
+          MAILROOM_TEST_TO: ${{ vars.MAILROOM_TEST_TO }}
+          MAILROOM_REPLY_TO: ${{ vars.MAILROOM_REPLY_TO }}
+          MAILROOM_GROUP_ID: ${{ vars.MAILROOM_GROUP_ID }}
+          MAILROOM_INSIDER_SEGMENT_ID: ${{ vars.MAILROOM_INSIDER_SEGMENT_ID }}
+          MAILROOM_SCHEDULE_TIME_WIB: ${{ vars.MAILROOM_SCHEDULE_TIME_WIB }}
+          HUMANIZE_MODELS: ${{ vars.HUMANIZE_MODELS }}
+          STORING_PROFILE: ${{ vars.STORING_PROFILE || 'balanced' }}
+          STORING_MAX_SIZE: ${{ vars.STORING_MAX_SIZE }}
+        run: .github/scripts/draft-issue.sh "${{ inputs.issue_type }}"
+
+      - name: Upload the dry-run issue
+        if: inputs.dry_run
+        uses: actions/upload-artifact@v4
+        with:
+          name: dryrun-${{ inputs.issue_type }}
+          path: newsletter-dryrun/
+          if-no-files-found: ignore
+          retention-days: 14

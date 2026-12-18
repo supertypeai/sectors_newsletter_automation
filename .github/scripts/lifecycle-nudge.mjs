@@ -22,7 +22,7 @@
 // invocation without losing cross-type correctness, since every type up to
 // the least-urgent --only entry's tier still gets queried and still
 // participates in deciding who's already spoken for. See
-// lifecycle-nudge-enroll.yml for how the two cadences actually invoke this.
+// lifecycle-nudge.sh for how the two cadences actually invoke this.
 //
 // Cancel mode is unaffected by any of this and stays single-type, exactly as
 // before: `credits-expiring`/`quota-cycle-renewal` are single-step sequences
