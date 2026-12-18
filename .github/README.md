@@ -1,9 +1,60 @@
 # Newsletter automation
 
-One workflow. There is no merge-triggered second stage anymore — reviewing and, if
-needed, stopping an issue both happen in mailroom directly, before it sends.
+## Where it runs
 
-`draft-weekly-insights.yml` runs Monday 01:00 WIB and, in one run:
+Every job runs on schedule on [runners](https://hq.supertype.ai/runners) (Dagu on the
+Supertype VPS). Each `.dagu/workflows/*.yaml` only names a schedule and a script in
+`.github/scripts/`; the GitHub workflows run the same scripts by hand, with the options
+runners cannot pass. One pipeline, two ways to start it.
+
+| Runners workflow | When (WIB) | Runs |
+| --- | --- | --- |
+| `draft-weekly-insights` | Mon 01:00 | `draft-issue.sh weekly-insights-v2` |
+| `draft-monthly-market-pulse` | 1st, 01:00 | `draft-issue.sh monthly-market-pulse` |
+| `draft-single-company-deep-dive` | Wed 01:00, week 2 | `draft-issue.sh single-company-deep-dive` |
+| `draft-three-stock-story` | Thu 01:00, week 2 | `draft-issue.sh three-stock-story` |
+| `draft-sector-spotlight` | Thu 01:00, week 3 | `draft-issue.sh sector-spotlight` |
+| `lifecycle-nudge-cancel` | Wed 07:00, week 1 | `lifecycle-nudge.sh cancel` |
+| `lifecycle-nudge-enroll` | Thu 07:00, rest in week 1 | `lifecycle-nudge.sh enroll` |
+| `sync-tier-tags` | Wed 03:00, week 2 | `sync-tier-tags.sh` |
+
+| GitHub workflow (manual) | Same script, plus |
+| --- | --- |
+| `draft-issue.yml` | `dry_run`, `skip_draft`, `force_run`, `digest_only` |
+| `lifecycle-nudge.yml` | `dry_run`, `force_run` |
+| `sync-tier-tags.yml` | `dry_run`, `force_run` |
+| `push-to-mailroom.yml` | re-push one `issue_folder` |
+
+Each issue type's gate, audience and options live in one table at the top of
+`draft-issue.sh`. Behaviour is the same however a job starts:
+
+- **The date gate always applies.** A job started on the wrong day logs "nothing to do
+  today" and succeeds. Only `FORCE=1` (`force_run`) skips it, and only from GitHub.
+- **A draft never sends twice.** If today's issue is already on `main`, it exits before
+  drafting, so a retry or re-run is safe.
+- **The cron is in WIB** (`CRON_TZ=Asia/Jakarta`), so the monthly pulse is one line.
+- **Every job counts weeks the same way:** Monday to Sunday, week 1 being the first week
+  with a Monday in the month, or the partial week holding the 1st when the month starts on
+  a Tuesday or Wednesday (`week_of_month_wib` in `lib.sh`). So the Wednesday tier sync
+  and the Thursday sends it prepares for always agree on which week it is.
+- **Claude Code and Storing are pinned** in `.github/scripts/package.json` and its
+  lockfile, installed with `npm ci` on every run, so runners and GitHub draft with the same
+  versions. Bump the version, run `npm install` there, commit both files.
+
+Setup on runners, once:
+
+1. **Deploy `newsletter-runtime`** (the container stack in `.dagu/containers/`). It builds
+   `sectors-newsletter-runtime:latest`: Node 22, Chromium for Puppeteer, git and jq.
+2. **Fill in the secrets** under the key icon: the keys in **Required secrets** below,
+   plus `MAILROOM_FROM`, `MAILROOM_GROUP_ID`, `MAILROOM_INSIDER_SEGMENT_ID` and
+   `MAILROOM_STANDARD_SEGMENT_ID`, which are GitHub *variables* on the GitHub side.
+3. **Deploy the eight workflows.** Commits to `main` are made by the runners GitHub App,
+   so it needs Contents: write, and branch protection on `main` must let it push.
+
+## How a draft run works
+
+There is no merge-triggered second stage: reviewing and, if needed, stopping an issue
+both happen in mailroom directly, before it sends. Each draft run:
 
 1. emails a `[TEST]` copy to the reviewer
 2. creates the real campaign in mailroom, `scheduled_at` 10:00 WIB that same day
@@ -78,8 +129,8 @@ Worth knowing:
 - Don't set `ANTHROPIC_API_KEY` as well: it takes precedence over the OAuth token.
 - Don't add `--bare` to the `claude` invocation; bare mode ignores this token.
 
-To bill the API instead, set `ANTHROPIC_API_KEY` and swap the env line in
-`draft-weekly-insights.yml` (it's commented there).
+`draft-issue.sh` runs `claude` with `ANTHROPIC_API_KEY` removed from its environment, so
+the key only ever reaches the humanizing pass.
 
 ## Required variables
 
@@ -103,13 +154,13 @@ used to provide. Do these in order before letting the cron fire:
 
 1. **Point at a throwaway group first.** Set `MAILROOM_GROUP_ID` to a group containing
    only your own address, before running anything for real below.
-2. **Test the plumbing with no campaign created.** Run `draft-weekly-insights.yml` via
+2. **Test the plumbing with no campaign created.** Run `draft-issue.yml` via
    *Run workflow* with `skip_draft: true`. This exercises rasterize/upload/commit/test-email
    against a fixture issue and creates no campaign at all — the push step is skipped
    under `skip_draft`, and push-to-mailroom.mjs also refuses any `[FIXTURE]`-subject
    issue outright as a backstop.
 3. **Run it for real, still scoped to the throwaway group.** Run
-   `draft-weekly-insights.yml` normally (`skip_draft: false`). Check the commit on
+   `draft-issue.yml` normally (`skip_draft: false`). Check the commit on
    `main`: `newsletter.md`, `newsletter.html`, and a chart should be there, and a
    `run-notes.md` should list which unattended defaults the run took (a separate file,
    never sent — not an appendix in the issue itself). You should also get the `[TEST]`
@@ -188,7 +239,7 @@ with `digest_only` on `POST /v1/campaigns`.
 
 ### Dry runs
 
-Every draft workflow takes a `dry_run` input. It keeps the expensive, real parts — live
+`draft-issue.yml` takes a `dry_run` input (`DRY_RUN=1` for the script). It keeps the expensive, real parts — live
 Sectors data, a real Claude draft, a real humanizing pass — and skips everything that
 leaves the runner:
 
@@ -201,7 +252,7 @@ leaves the runner:
 | Create the scheduled campaign | skipped |
 | Commit to `main` | skipped, uploaded as an artifact instead |
 
-The issue lands as a `dryrun-<type>-<date>` artifact on the run page, kept 14 days.
+The issue lands as a `dryrun-<type>` artifact on the run page, kept 14 days.
 Charts stay as local SVGs since nothing was uploaded, so open the HTML expecting missing
 images; the prose, figures and layout are otherwise exactly what would have sent.
 
