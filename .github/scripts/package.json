@@ -1,0 +1,9 @@
+{
+  "name": "newsletter-automation-tools",
+  "private": true,
+  "description": "The CLIs draft-issue.sh runs, pinned here so runners and GitHub draft with the same versions. Bump a version, run npm install, commit both files.",
+  "dependencies": {
+    "@anthropic-ai/claude-code": "2.1.352",
+    "@supertype.ai/storing": "0.2.2"
+  }
+}
