@@ -47,8 +47,7 @@ data dump.
    structural tension the piece resolves, not this week's event alone.
    `SMAR Margins Doubled, but Operating Cash Flow Turned Negative`. Tighter is better,
    cut possessives and qualifiers. No question, no colon-subtitle. The company logo
-   (`logo-<ticker>.png`, 32px, from this skill's `assets/logos.json`, base64 PNG
-   decoded to the issue folder) sits inline before the linked ticker.
+   (32px, hosted, see `company-issue-components.md`) sits inline before the linked ticker.
 2. **Standfirst** — directly under the headline in the same block, three short declarative
    sentences, no heading, no inline citations, no comma-chained subordinate clauses. Sentence one, what the business is and its scale.
    Sentence two, the thing about it that is changing. Sentence three, the counterweight,

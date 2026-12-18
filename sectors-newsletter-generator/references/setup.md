@@ -85,7 +85,7 @@ config.json                       optional local file, not in git: {"sectorsApiK
 **This skill is fully standalone.** It is shared with the company and runs on machines that
 have nothing else from this repo, so everything it needs lives inside it. `scripts/sectors.mjs`
 and `references/sectors-api/` are local copies rather than relative-path reuse of
-`st-sectors-carousel`. `assets/logos.json` is a copy of the carousel's logo map, used for the deep dive's company logo. `references/writing/` holds generated copies of the shared writing rules,
+`st-sectors-carousel`. `references/writing/` holds generated copies of the shared writing rules,
 written by `npm run sync` in the supertypeai/skills repo; never hand-edit them, edit
 `sources/sectors/writing/` there and re-run the sync. The data-layer copies originate from `st-sectors-carousel` (the
 single source of truth for data discipline) and should be re-synced from there if that skill's copies change; do not fork the content itself, only the file location.

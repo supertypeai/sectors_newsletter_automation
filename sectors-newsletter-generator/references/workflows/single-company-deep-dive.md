@@ -200,9 +200,7 @@ Charts: this type carries three or four, more than any other. The reference set 
 price line in the company card, a `sankeySite` of the quarter's income statement in the print
 block (or of the segment decomposition in the business section), and a `barChart` of the
 quarterly margin trend in the economics section. Write each SVG into the issue folder and reference the SVG from the HTML and
-the Markdown (PNG only if the user asks for it). Fetch the company logo for the headline from this skill's
-`assets/logos.json` (base64 PNG keyed by ticker) and save it as `logo-<ticker>.png`; if the
-ticker has no entry, omit the logo rather than substituting one. Build every block from
+the Markdown (PNG only if the user asks for it). Build every block from
 `../newsletter-format/company-issue-components.md`, and match the reference issue
 `newsletter_2026-10-14_single-company-deep-dive`. Non-zero-based y-axis for price
 (`../newsletter-format.md`). Each caption states that chart's finding; a comparability

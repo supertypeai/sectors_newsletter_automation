@@ -10,8 +10,6 @@ Finished issues land at:
                                 the HTML and the Markdown reference
     chart-<slug>.png           only when the user asks for PNG in that run: the 2x raster,
                                 made with scripts/svg2png.mjs
-    logo-<ticker>.png          single-company-deep-dive: company logo for the headline,
-                                from this skill's assets/logos.json
 ```
 
 - `<type-slug>` is one of the built slugs: `weekly-insights-v2`, `monthly-market-pulse`,

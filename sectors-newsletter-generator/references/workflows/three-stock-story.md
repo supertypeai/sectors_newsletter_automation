@@ -148,10 +148,12 @@ The research pass collects far more than the draft should carry:
 
 ## 7. Self-review before delivery
 
-- Does the headline name a pattern without tickers, and does the glance box give each pick its
+- Does the headline name a pattern without tickers, as one clause and not a comma list of three fragments
+  (`Deal Signed, Profit Squeezed, Shares Up 39.5%`)? Same check on each per-stock H2. Does the glance box give each pick its
   dated event in two sentences?
 - Does the "why this matters" block stay general, with a pull quote that states the limit of the
-  signal and gives no advice?
+  signal and gives no advice, and are its two paragraphs unlabelled (no `What it can signal` or
+  `What it can change` tags)?
 - Per pick: stat tiles, intro, dated timeline ending on the latest close, finances paragraph,
   table, key takeaway, in that order? Is the takeaway sized against the event with a figure?
 - Does every timeline row carry a date and a fact, and does the last row state the move against

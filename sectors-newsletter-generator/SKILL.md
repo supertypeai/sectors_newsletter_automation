@@ -8,7 +8,7 @@ metadata:
   events: "weekly, monthly-recap, evergreen"
   output: "markdown, html, svg"
   status: stable
-  version: "1.1"
+  version: "1.2"
 ---
 
 # Sectors Newsletter Generator
