@@ -18,7 +18,7 @@
 //                          occurrence of that wall-clock time in Asia/Jakarta
 //                          (fixed UTC+7, Indonesia has no DST, so a plain offset
 //                          is correct here — no IANA tz database needed). This is
-//                          what draft-weekly-insights.yml uses: drafted ~1am WIB,
+//                          what draft-issue.sh uses: drafted ~1am WIB,
 //                          scheduled for that same day's 10am WIB, so the ~9-hour
 //                          gap between draft and send doubles as the review
 //                          window — no extra relative delay needed on top.

@@ -1,7 +1,7 @@
 // Keep mailroom's STANDARD/INSIDER segments (Contact.tags-filtered, confirmed
 // tier-only) in sync with the real Sectors subscription tier in Supabase. Those
 // segments drive audience targeting for the Week 2 calendar sends
-// (three-stock-story, single-company-deep-dive) — see draft-week2-content.yml.
+// (three-stock-story, single-company-deep-dive) — see draft-issue.sh.
 //
 // Diff-based, not "PATCH everyone every run": read mailroom's current
 // STANDARD/INSIDER segment membership and Supabase's real tier data fully first,
