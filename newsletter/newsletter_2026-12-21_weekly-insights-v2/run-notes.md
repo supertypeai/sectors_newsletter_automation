@@ -1,0 +1,24 @@
+# Unattended-run notes, 2026-12-21
+
+Unattended CI run, nobody reachable. Never sent, not part of `newsletter.md` or `newsletter.html`. Items marked **REVIEW** need a person's eyes before the send.
+
+- **Type and dates**: `weekly-insights-v2`, named in the ask. Issue date 2026-12-21 (the WIB date supplied, a Monday) in frontmatter, folder name and every `utm_campaign`. Week Mon 14 to Fri 18 Dec, data as of Fri 18 Dec. Prior week 7 to 11 Dec.
+- **REVIEW, issue number**: "#51" is #50 (14 Dec issue) plus one.
+- **Foreign flow**: exchange definition throughout. The approved `foreign-flow-range` query ran verbatim via `st-sectors-dbquery` for 2026-12-14 to 2026-12-18. Market net IDR -1,298.79B is the sum of all 945 returned rows, ANDA (4 days active, a 15 Dec IPO listing) included. The prior week's IDR -1,511.20B is carried from the 14 Dec issue (same method). Buy/sell counts (264 buying, 524 selling, 157 flat) come from the same rows.
+- **Movers**: `companies/top-changes` returned `latest_close_date` 2026-12-18 for every row, used directly (whole exchange, 7d). None of the ten is in the LQ45 (checked against the `companies/` list).
+- **LQ45**: breadth (10 up, 34 down, 1 unchanged: ADRO) and best/worst computed from 45 `daily/` series, 11 to 18 Dec. Index returns from `index-daily/lq45/` and `idx30/`. Prior-week returns (-3.86%, -4.10%) and market cap (-3.44%) carried from the 14 Dec issue.
+- **Volume**: GOTO led `most-traded` on all five days; 20.43B is the sum of its five daily volumes.
+- **BREN, GOTO prices**: single-ticker `daily/` calls (BREN 2,820 to 2,460, GOTO 25 to 24; GOTO's weekly move is one IDR 1 tick).
+- **Social cards**: `scripts/social-posts.mjs --from 2026-12-14 --to 2026-12-18` worked, 10 feed posts, no stories. Findings were derived from the API first. Used: (1) 18 Dec 12:01 LQ45 diversification carousel, slide 2 (state-owned weights); (2) 14 Dec 19:46 GOTO voting-share carousel, slide 1.
+  - **REVIEW, card 1**: the card's weights are not reproducible from an API field, so no card number is quoted. That TLKM, BBRI, BMRI and BBNI are state-owned rests on the card (and the 16 Dec post caption). Copy figures are all from the API.
+  - **REVIEW, card 2**: the Aluwi voting-share plan has no API or news-endpoint source this week (no `news/` item mentions it). It is stated in words only, no figures, from the card's own text (GOTO's IDX disclosure, reported 14 Dec). Cut bullet 3 of that finding if you want zero card-only claims.
+  - Cut: SMGR finding. The card says Q3 net profit +306% (IDR 532B) but `financials/quarterly/SMGR` returns IDR 303.59B, so it failed reconciliation. No chart substituted. BREN (largest foreign sell, -12.77%) had no eligible card, so no finding.
+  - Other posts unused: calendar, ADHI/ADCP loan, TNCA filing, news roundup, 2026 winners, Danantara holdings, BYAN.
+- **Filings**: `filings/` paginated 120 rows, filtered on `timestamp`. One OBMD row stamped 19 Dec 00:00 is after the window and was dropped. The five most recent (all 18 Dec) are shown, ranked by transaction value. ENRG's row has type "others" in the feed; shown as "Other" with a signed -250.00m because holdings fell 2.101b to 1.851b.
+- **Headlines**: news pulled per day for 14 to 18 Dec (30 rows each, newest first, so earlier hours of busy days may be missing). Insider and shareholding items dropped. GIAA rights issue and the BMRI/BBRI interim dividends were left out of Headlines because they have What's Ahead rows.
+- **What's Ahead**: market-wide `corporate-actions/` for 21 Dec to 15 Jan (7 credits). Its `dividend` list is empty, so the approved `upcoming-dividends-by-date-range` query ran verbatim for 2026-12-21 to 2027-01-15 (payments CFIN, TOWR on 22 and 23 Dec; no other IDX ex-dates beyond CITA and NCKL). The BMRI ex-date (4 Jan) and BBRI payment (15 Jan) come from Kontan 18 Dec, not the API. Grid shows at most two AGMs plus one payment per day, so not every AGM is listed. Thu 24 and Fri 25 Dec show "None" (nothing in the API; the exchange calendar for those days was not checked).
+- **Macro rows**: only one, the MSCI decision due by end of June 2027 (Kontan, 15 Dec). **REVIEW**: the source gives "end of June 2027", not a day. A search for the January 2027 BI RDG date found no published 2027 schedule, so no BI row. No BPS or FOMC row was verified.
+- **Summary**: no new figures; the dividend-day remark in the bull read rests on the 18 Dec bank dividend announcements and the Friday +1.61% market cap move, which sit in What's Ahead and Key Data Bites.
+- **Upcoming Events**: the live sheet's latest row is 9 and 10 Dec 2026, all past, so the block is omitted.
+- **Appendix**: lists `idx_daily_data` and `idx_upcoming_dividend` because the approved queries supplied foreign flow and dividend dates. Trim if you want API endpoints only.
+- **Not done**: samples folder not refreshed. No commit made. No PDF, no chart files.
